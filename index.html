@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Shanto's Eid ul Adha Wishes</title>
+
+<!-- Lottie -->
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   ROOT & RESET
+   ============================================================ */
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #F0D080;
+  --gold-pale:   #F7E8B0;
+  --gold-dim:    rgba(201,168,76,0.25);
+  --navy:        #0B1624;
+  --navy2:       #111F33;
+  --navy3:       #182844;
+  --cream:       #FAF3E0;
+  --white:       #FFFFFF;
+  --teal:        #1A9E8F;
+  --shadow-g:    rgba(201,168,76,0.4);
+  --radius:      20px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width:100%; height:100%;
+  overflow:hidden;
+  font-family:'Poppins', sans-serif;
+  background: var(--navy);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   BACKGROUND LAYERS
+   ============================================================ */
+#bg-gradient {
+  position:fixed; inset:0; z-index:0;
+  background: radial-gradient(ellipse at 20% 0%, #1a2f50 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 100%, #16293e 0%, transparent 60%),
+              var(--navy);
+}
+
+#starfield {
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+}
+
+.star {
+  position:absolute; border-radius:50%; background:#fff;
+  animation: tw var(--d,2s) ease-in-out infinite alternate;
+  animation-delay: var(--dl,0s);
+}
+@keyframes tw {
+  0%  { opacity:0;   transform:scale(0.7); }
+  100%{ opacity:var(--op,0.5); transform:scale(1.2); }
+}
+
+#particle-canvas {
+  position:fixed; inset:0; z-index:2; pointer-events:none;
+}
+
+/* ============================================================
+   PAGE SYSTEM  — fixed full-screen layers
+   ============================================================ */
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px 80px; /* bottom pad for music btn */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity .55s cubic-bezier(.4,0,.2,1),
+              transform .55s cubic-bezier(.4,0,.2,1);
+  will-change: opacity, transform;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0) scale(1);
+}
+
+/* slide-out upward */
+.page.leaving {
+  opacity: 0;
+  transform: translateY(-40px) scale(0.97);
+  pointer-events: none;
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+/* ============================================================
+   SHARED COMPONENTS
+   ============================================================ */
+
+/* --- Ornament divider --- */
+.ornament {
+  display:flex; align-items:center; gap:10px;
+  width:100%; max-width:360px; margin:14px auto;
+}
+.orn-line {
+  flex:1; height:1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.orn-icon { color:var(--gold); font-size:12px; }
+
+/* --- Glass card --- */
+.glass-card {
+  background: linear-gradient(145deg, rgba(24,40,68,0.92), rgba(11,22,36,0.95));
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.08) inset;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::after {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 40%, var(--gold-light) 60%, transparent 100%);
+  opacity: .7;
+}
+
+/* --- Gold title --- */
+.gold-title {
+  font-family:'Cinzel', serif;
+  font-weight:700;
+  letter-spacing:2px;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 45%, var(--gold-pale) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align:center;
+  line-height:1.2;
+}
+
+/* --- Primary button --- */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 38px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #e8c05a, #b8870f, #f0d080, #b8870f);
+  background-size: 300% 100%;
+  animation: btn-flow 4s ease infinite;
+  color: var(--navy);
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px var(--shadow-g);
+  transition: transform .2s, box-shadow .2s;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+@keyframes btn-flow {
+  0%  { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+.btn-gold:hover  { transform:translateY(-3px) scale(1.04); box-shadow:0 8px 28px var(--shadow-g); }
+.btn-gold:active { transform:scale(.96); }
+
+/* --- Outline button --- */
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--gold-light);
+  font-family:'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-outline:hover { background: rgba(201,168,76,.15); transform:translateY(-2px); }
+.btn-outline:active { transform:scale(.96); }
+
+/* ============================================================
+   PROGRESS DOTS
+   ============================================================ */
+#progress-dots {
+  position: fixed;
+  top: 18px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex; gap: 8px; align-items: center;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 4px;
+  background: rgba(201,168,76,.3);
+  transition: all .4s cubic-bezier(.4,0,.2,1);
+}
+.dot.on {
+  width: 26px;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+/* ============================================================
+   MUSIC BUTTON
+   ============================================================ */
+#music-btn {
+  position: fixed; bottom: 22px; right: 22px;
+  z-index: 50;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--gold), #8B6914);
+  color: var(--navy);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px var(--shadow-g);
+  transition: transform .2s;
+  display: flex; align-items: center; justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+#music-btn:hover { transform:scale(1.1); }
+#music-btn.playing { animation: pulse-ring 1.5s ease infinite; }
+@keyframes pulse-ring {
+  0%  { box-shadow: 0 0 0 0 var(--shadow-g); }
+  70% { box-shadow: 0 0 0 12px transparent; }
+  100%{ box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toast {
+  position: fixed; bottom: 84px; left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 100;
+  background: rgba(201,168,76,.95);
+  color: var(--navy);
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-family:'Poppins'; font-size:13px; font-weight:600;
+  letter-spacing:.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  white-space: nowrap;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   CONFETTI
+   ============================================================ */
+.cft {
+  position: fixed;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 200;
+  animation: cft-fall linear forwards;
+}
+@keyframes cft-fall {
+  0%   { transform: translateY(-20px) rotate(0deg);    opacity:1; }
+  100% { transform: translateY(105vh) rotate(720deg);  opacity:0; }
+}
+
+/* ============================================================
+   PAGE 1 — WELCOME
+   ============================================================ */
+#p1 .lottie-hero {
+  width: 200px; height: 200px;
+  flex-shrink: 0;
+  margin-bottom: -8px;
+}
+
+.eid-headline {
+  font-size: clamp(26px, 7.5vw, 44px);
+  letter-spacing: 3px;
+}
+.eid-sub {
+  font-family:'Amiri', serif;
+  font-size: clamp(15px, 4vw, 20px);
+  color: var(--gold-pale);
+  font-style: italic;
+  text-align: center;
+  margin-top: 4px;
+  opacity: .85;
+}
+
+/* input area */
+.input-section {
+  width: 100%; max-width: 340px;
+  margin-top: 22px;
+}
+.input-label {
+  font-size: 14px;
+  color: rgba(250,243,224,.65);
+  text-align: center;
+  margin-bottom: 10px;
+  font-style: italic;
+  letter-spacing: .5px;
+}
+.input-wrap {
+  position: relative;
+}
+.input-wrap i {
+  position: absolute; left: 16px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold); font-size: 15px; z-index:2;
+  pointer-events: none;
+}
+.input-wrap input {
+  width: 100%;
+  padding: 14px 18px 14px 44px;
+  background: rgba(255,255,255,.06);
+  border: 1.5px solid rgba(201,168,76,.55);
+  border-radius: 50px;
+  color: var(--cream);
+  font-family:'Poppins', sans-serif;
+  font-size: 16px;
+  outline: none;
+  letter-spacing: .5px;
+  transition: border-color .3s, box-shadow .3s, background .3s;
+  -webkit-appearance: none;
+}
+.input-wrap input:focus {
+  border-color: var(--gold-light);
+  background: rgba(255,255,255,.1);
+  box-shadow: 0 0 18px rgba(201,168,76,.3);
+}
+.input-wrap input::placeholder { color:rgba(250,243,224,.35); font-style:italic; }
+
+/* ============================================================
+   PAGE 2 — RELATION
+   ============================================================ */
+#p2 { justify-content:flex-start; padding-top:56px; }
+
+#p2 .inner {
+  width:100%; max-width:400px;
+  display:flex; flex-direction:column; align-items:center;
+}
+
+.greet-wrap {
+  text-align:center; margin-bottom:4px;
+}
+.greet-line1 {
+  font-family:'Amiri', serif;
+  font-size: clamp(16px,4.5vw,22px);
+  color:var(--gold-pale); font-style:italic;
+}
+.greet-name {
+  font-family:'Cinzel', serif;
+  font-size: clamp(22px,6vw,32px);
+  letter-spacing:2px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.greet-line2 {
+  font-size:14px; color:rgba(250,243,224,.6);
+  margin-top:4px; font-style:italic;
+}
+
+.relation-prompt {
+  font-size:14px;
+  color:rgba(250,243,224,.65);
+  text-align:center;
+  margin:14px 0 16px;
+  font-style:italic;
+}
+
+/* relation grid */
+.rel-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  width:100%;
+}
+
+.rel-card {
+  background: rgba(255,255,255,.04);
+  border: 1.5px solid rgba(201,168,76,.3);
+  border-radius:16px;
+  padding:20px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition: border-color .25s, background .25s, transform .25s, box-shadow .25s;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.rel-card:hover {
+  border-color:var(--gold);
+  background:rgba(201,168,76,.1);
+  transform:translateY(-4px);
+  box-shadow:0 8px 24px rgba(201,168,76,.2);
+}
+.rel-card.selected {
+  border-color:var(--gold-light) !important;
+  background:rgba(201,168,76,.18) !important;
+  box-shadow:0 0 20px rgba(201,168,76,.35), 0 0 0 2px rgba(201,168,76,.2) !important;
+  transform:translateY(-4px) scale(1.03) !important;
+}
+
+.rel-icon-wrap {
+  width:52px; height:52px; border-radius:50%;
+  background:linear-gradient(135deg, var(--gold), #7a5a10);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; color:var(--navy);
+  box-shadow:0 4px 12px rgba(201,168,76,.3);
+  transition:transform .2s;
+}
+.rel-card.selected .rel-icon-wrap { transform:scale(1.12); }
+
+.rel-label {
+  font-family:'Cinzel', serif;
+  font-size:12px; letter-spacing:1.5px;
+  color:var(--gold-light);
+}
+.rel-desc {
+  font-size:11px;
+  color:rgba(250,243,224,.45);
+  line-height:1.4;
+}
+
+/* ============================================================
+   PAGE 3 — WISHES
+   ============================================================ */
+#p3 { justify-content:flex-start; padding-top:50px; padding-bottom:100px; }
+
+#p3 .wishes-card {
+  width:100%; max-width:420px;
+  padding:30px 24px 28px;
+}
+
+.arabic-text {
+  font-family:'Amiri', serif;
+  font-size:28px; direction:rtl;
+  text-align:center;
+  color:var(--gold);
+  margin:8px 0 4px;
+  letter-spacing:2px;
+  text-shadow:0 0 20px rgba(201,168,76,.4);
+}
+
+.mubarak-big {
+  font-size: clamp(20px, 5.5vw, 30px);
+  letter-spacing:2px;
+  margin-top:4px;
+}
+.from-line {
+  font-family:'Amiri', serif;
+  font-size:14px; font-style:italic;
+  color:rgba(250,243,224,.55);
+  text-align:center; margin-top:6px;
+}
+
+/* message box */
+.msg-box {
+  margin:18px 0 14px;
+  padding:18px 16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(201,168,76,.2);
+  border-radius:14px;
+  font-family:'Amiri', serif;
+  font-size: clamp(15px,3.8vw,18px);
+  line-height:1.9;
+  color:var(--cream);
+  text-align:center;
+  white-space:pre-wrap;
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .7s ease .3s, transform .7s ease .3s;
+}
+.msg-box.visible {
+  opacity:1; transform:translateY(0);
+}
+
+/* quote footer */
+.quote-footer {
+  font-family:'Amiri', serif;
+  font-size:13px; font-style:italic;
+  color:rgba(250,243,224,.4);
+  text-align:center; margin:8px 0 14px;
+}
+
+/* action buttons */
+.action-row {
+  display:flex; flex-wrap:wrap;
+  justify-content:center; gap:10px;
+  margin-top:14px;
+}
+
+/* dev credit */
+.dev-credit {
+  text-align:center;
+  font-size:11px;
+  color:rgba(250,243,224,.25);
+  letter-spacing:1.5px;
+  margin-top:20px;
+  font-family:'Poppins', sans-serif;
+}
+.dev-credit span {
+  color:var(--gold);
+  font-weight:600;
+}
+
+/* ============================================================
+   LOTTIE SIZES
+   ============================================================ */
+dotlottie-wc { display:block; flex-shrink:0; }
+
+/* ============================================================
+   SCROLLBAR (for p3)
+   ============================================================ */
+#p3::-webkit-scrollbar { width:4px; }
+#p3::-webkit-scrollbar-track { background:transparent; }
+#p3::-webkit-scrollbar-thumb { background:rgba(201,168,76,.3); border-radius:2px; }
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loading {
+  position:fixed; inset:0; z-index:1000;
+  background:var(--navy);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:16px;
+  transition: opacity .5s ease;
+}
+.loading-moon {
+  font-size:52px;
+  animation:moon-spin 2s ease infinite;
+}
+@keyframes moon-spin {
+  0%,100%{ transform:rotate(-8deg) scale(1); }
+  50%    { transform:rotate(8deg) scale(1.08); }
+}
+.loading-text {
+  font-family:'Cinzel', serif;
+  font-size:13px; letter-spacing:3px;
+  color:var(--gold); opacity:.8;
+}
+.loading-bar {
+  width:160px; height:2px;
+  background:rgba(201,168,76,.2);
+  border-radius:1px; overflow:hidden;
+}
+.loading-fill {
+  height:100%;
+  background:linear-gradient(90deg, var(--gold), var(--gold-light));
+  width:0%;
+  transition:width .1s linear;
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="loading-moon">🌙</div>
+  <div class="loading-text">LOADING...</div>
+  <div class="loading-bar"><div class="loading-fill" id="lbar"></div></div>
+</div>
+
+<!-- BACKGROUND -->
+<div id="bg-gradient"></div>
+<div id="starfield"></div>
+<canvas id="particle-canvas"></canvas>
+
+<!-- PROGRESS DOTS -->
+<div id="progress-dots">
+  <div class="dot on" id="d0"></div>
+  <div class="dot"    id="d1"></div>
+  <div class="dot"    id="d2"></div>
+</div>
+
+<!-- MUSIC BTN -->
+<button id="music-btn" onclick="toggleMusic()" title="Toggle Nasheed">
+  <i class="fa-solid fa-music" id="music-icon"></i>
+</button>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ============================================================
+     PAGE 1 — WELCOME
+     ============================================================ -->
+<section class="page active" id="p1">
+
+  <dotlottie-wc
+    class="lottie-hero"
+    src="https://lottie.host/e303e6e2-405f-4831-af35-867880a8cf85/IEB5wnvPhM.lottie"
+    autoplay loop>
+  </dotlottie-wc>
+
+  <div class="gold-title eid-headline">Eid ul Adha</div>
+  <div class="eid-sub">Mubarak — ঈদের শুভেচ্ছা</div>
+
+  <div class="ornament">
+    <div class="orn-line"></div>
+    <i class="fa-solid fa-star orn-icon" style="font-size:9px"></i>
+    <i class="fa-solid fa-moon orn-icon"></i>
+    <i class="fa-solid fa-star orn-icon" style="font-size:9px"></i>
+    <div class="orn-line"></div>
+  </div>
+
+  <!-- Description -->
+  <div style="max-width:320px;text-align:center;font-size:13px;color:rgba(250,243,224,.5);line-height:1.7;margin-bottom:20px;font-style:italic;">
+    <i class="fa-solid fa-circle-info" style="color:var(--gold);margin-right:5px;font-size:11px"></i>
+    Ei special wishes page ta baniyeche <strong style="color:var(--gold-light)">Shanto</strong> —
+    tomar jonno. Niche tomar naam lekho, tারপর dekhbe ki surprise ache!
+  </div>
+
+  <div class="input-section">
+    <div class="input-label">
+      <i class="fa-solid fa-hand-wave" style="color:var(--gold);margin-right:5px"></i>
+      Tomar naam ki, bolo toh?
+    </div>
+    <div class="input-wrap">
+      <i class="fa-solid fa-user"></i>
+      <input
+        type="text"
+        id="nameInput"
+        placeholder="Type your name here..."
+        maxlength="28"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        onkeydown="if(event.key==='Enter'){this.blur();setTimeout(goToPage2,100)}"
+      />
+    </div>
+  </div>
+
+  <button class="btn-gold" style="margin-top:22px" onclick="goToPage2()">
+    <i class="fa-solid fa-arrow-right"></i>
+    Porer Page
+  </button>
+
+  <div class="dev-credit" style="margin-top:30px">
+    Developed by <span>SH SHANTO</span>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     PAGE 2 — RELATION SELECT
+     ============================================================ -->
+<section class="page" id="p2">
+<div class="inner">
+
+  <dotlottie-wc
+    src="https://lottie.host/cb30ba7d-ef07-4531-8a39-527d3de082b7/51Z7zn5Stz.lottie"
+    style="width:160px;height:160px;margin-bottom:-6px"
+    autoplay loop>
+  </dotlottie-wc>
+
+  <div class="greet-wrap">
+    <div class="greet-line1">Asha kori tumi valo acho,</div>
+    <div class="greet-name" id="greetName">—</div>
+    <div class="greet-line2">Shanto tomar jonno ekta bishesh message rakheche!</div>
+  </div>
+
+  <div class="ornament">
+    <div class="orn-line"></div>
+    <i class="fa-solid fa-circle-dot orn-icon" style="font-size:8px"></i>
+    <i class="fa-solid fa-star orn-icon" style="font-size:10px"></i>
+    <i class="fa-solid fa-circle-dot orn-icon" style="font-size:8px"></i>
+    <div class="orn-line"></div>
+  </div>
+
+  <div class="relation-prompt">
+    <i class="fa-solid fa-question" style="color:var(--gold);margin-right:5px"></i>
+    Shanto apnar ki hoi? — ekta select koro
+  </div>
+
+  <div class="rel-grid">
+
+    <div class="rel-card" id="card-friend" onclick="selectRelation('friend',this)">
+      <div class="rel-icon-wrap"><i class="fa-solid fa-user-group"></i></div>
+      <div class="rel-label">Friend</div>
+      <div class="rel-desc">Best dosto, jibon er sathi</div>
+    </div>
+
+    <div class="rel-card" id="card-bf" onclick="selectRelation('bf',this)">
+      <div class="rel-icon-wrap"><i class="fa-solid fa-heart"></i></div>
+      <div class="rel-label">Bf / Gf</div>
+      <div class="rel-desc">Valobashar shomporko</div>
+    </div>
+
+    <div class="rel-card" id="card-brother" onclick="selectRelation('brother',this)">
+      <div class="rel-icon-wrap"><i class="fa-solid fa-people-roof"></i></div>
+      <div class="rel-label">Brother</div>
+      <div class="rel-desc">Bhai er moto, rokter bandhan</div>
+    </div>
+
+    <div class="rel-card" id="card-crush" onclick="selectRelation('crush',this)">
+      <div class="rel-icon-wrap"><i class="fa-solid fa-fire-flame-curved"></i></div>
+      <div class="rel-label">Crush</div>
+      <div class="rel-desc">Mon er gohon kotha</div>
+    </div>
+
+  </div>
+
+  <!-- Selected indicator -->
+  <div id="sel-indicator" style="margin-top:14px;font-size:13px;color:rgba(250,243,224,.45);font-style:italic;min-height:20px;text-align:center;">
+    Ekta option select koro...
+  </div>
+
+  <button class="btn-gold" style="margin-top:16px" onclick="goToPage3()">
+    <i class="fa-solid fa-envelope-open-text"></i>
+    Wishes Dekhbo
+  </button>
+
+  <div class="dev-credit" style="margin-top:20px">
+    Developed by <span>SH SHANTO</span>
+  </div>
+
+</div>
+</section>
+
+<!-- ============================================================
+     PAGE 3 — WISHES
+     ============================================================ -->
+<section class="page" id="p3">
+
+  <div class="glass-card wishes-card">
+
+    <!-- Top lottie (video call) -->
+    <div style="display:flex;justify-content:center;margin:-6px 0 4px">
+      <dotlottie-wc
+        src="https://lottie.host/d6deec14-a751-4fdf-894a-54d2376bbde8/orvSbFoGYo.lottie"
+        style="width:190px;height:190px"
+        autoplay loop>
+      </dotlottie-wc>
+    </div>
+
+    <div class="arabic-text">عيد مبارك</div>
+
+    <div class="gold-title mubarak-big" id="wishesTitle">Eid Mubarak!</div>
+    <div class="from-line" id="wishesFrom">Shanto er pokkho theke</div>
+
+    <div class="ornament">
+      <div class="orn-line"></div>
+      <i class="fa-solid fa-moon orn-icon" style="font-size:10px"></i>
+      <i class="fa-solid fa-star orn-icon" style="font-size:8px"></i>
+      <i class="fa-solid fa-moon orn-icon" style="font-size:10px"></i>
+      <div class="orn-line"></div>
+    </div>
+
+    <!-- Message -->
+    <div class="msg-box" id="wishesMsg">—</div>
+
+    <!-- Bottom lottie (goat) -->
+    <div style="display:flex;justify-content:center;margin:6px 0 4px">
+      <dotlottie-wc
+        src="https://lottie.host/efe98445-ede6-409f-9909-37fe4ea69f8c/Q2y26CidYJ.lottie"
+        style="width:110px;height:110px"
+        autoplay loop>
+      </dotlottie-wc>
+    </div>
+
+    <!-- Relation badge -->
+    <div id="rel-badge" style="
+      display:inline-block;
+      margin:0 auto 6px;
+      padding:6px 18px;
+      border:1px solid rgba(201,168,76,.3);
+      border-radius:30px;
+      font-size:12px;
+      color:var(--gold-light);
+      font-family:'Cinzel',serif;
+      letter-spacing:1.5px;
+      text-align:center;
+      width:100%;
+    "></div>
+
+    <div class="quote-footer">
+      <i class="fa-solid fa-quote-left" style="color:var(--gold);font-size:10px;margin-right:4px"></i>
+      Qurbani er pobon dine Allah sabai ke khushi rakhuk
+      <i class="fa-solid fa-quote-right" style="color:var(--gold);font-size:10px;margin-left:4px"></i>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-outline" onclick="copyWish()">
+        <i class="fa-regular fa-copy"></i> Copy
+      </button>
+      <button class="btn-outline" onclick="shareWish()">
+        <i class="fa-solid fa-share-nodes"></i> Share
+      </button>
+      <button class="btn-outline" onclick="restart()">
+        <i class="fa-solid fa-rotate-left"></i> Restart
+      </button>
+    </div>
+
+    <div class="dev-credit" style="margin-top:18px">
+      Developed by <span>SH SHANTO</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Hidden audio -->
+<audio id="bgAudio" loop preload="none">
+  <!-- nasheed-style ambient — fallback silent -->
+</audio>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+'use strict';
+
+/* ---- STATE ---- */
+let _name     = '';
+let _relation = '';
+let _curPage  = 0;
+let _music    = false;
+const PAGES   = ['p1','p2','p3'];
+
+/* ---- MESSAGES ---- */
+const MSGS = {
+  friend: n =>
+`${n} bhai/bon,
+Tomar sathey friendship amaar kache onek kichhu.
+Shanto tomar jonno Eid ul Adha-r shubhechha pathacche!
+
+Allah tomar jibon sundor kore dik,
+tomar shob iccha pura hok.
+Qurbani er ei pobon dine
+tomar moner dua qobul hok.
+
+Eid Mubarak, priyo beshi! ✨`,
+
+  bf: n =>
+`${n},
+Tumi aar ami — ei shomporko ta ei Eid ke
+aro beshi mishti kore toleche.
+
+Shanto-r pokkho theke tomar jonno
+ondorer shubhechha:
+
+Priti ar vishwaser ei dine,
+Allah amader bond ke sada sundor rakhuk.
+Tomar hashi-i amaar shubho shuru.
+
+Eid Mubarak, amaar priyo! 💛`,
+
+  brother: n =>
+`${n} bhai,
+Tumi aamar kache rokter bandhan er moto —
+shob shomoye pashe acho.
+
+Shanto tumake janai
+Eid ul Adha-r ondorer shubhechha!
+
+Allah tomar jibon ke shoja-shukhi kore dik,
+tomar poribar ke sukhe rakhuk.
+Bhai hishebe tumi amaar gorbo.
+
+Khub bhalobashi bhai! ✨`,
+
+  crush: n =>
+`${n}...
+Tomar naam nile amaar buke
+ektu beshi dhadak laghe. 🌹
+
+Shanto tomar jonyo ei bishesh message:
+
+Eid er chaand er moto tumi
+amaar chokhe onek onno.
+Allah tomar jibon aalo kore dik,
+tomar shob shopno pura hok.
+
+Jodi kabho tomar kachhey aashar
+shujog pai — sei asha rekhe bolchi:
+
+"Eid Mubarak" — shudhu tomakei. 💛`,
+};
+
+const REL_LABELS = {
+  friend:  'Your Friend — Shanto',
+  bf:      'Tomar Shomporko — Shanto',
+  brother: 'Tomar Bhai — Shanto',
+  crush:   'Tomar Crush — Shanto',
+};
+
+/* ---- LOADING SCREEN ---- */
+(function runLoader() {
+  const bar = document.getElementById('lbar');
+  let pct = 0;
+  const iv = setInterval(() => {
+    pct += Math.random() * 18 + 4;
+    if (pct > 100) pct = 100;
+    bar.style.width = pct + '%';
+    if (pct >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        const el = document.getElementById('loading');
+        el.style.opacity = '0';
+        setTimeout(() => { el.style.display = 'none'; }, 520);
+      }, 300);
+    }
+  }, 90);
+})();
+
+/* ---- STARS ---- */
+(function makeStars() {
+  const sf = document.getElementById('starfield');
+  for (let i = 0; i < 110; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2.2 + 0.4;
+    s.style.cssText = [
+      `width:${sz}px`, `height:${sz}px`,
+      `top:${Math.random()*100}%`,
+      `left:${Math.random()*100}%`,
+      `--d:${(Math.random()*3+1.5).toFixed(1)}s`,
+      `--op:${(Math.random()*0.55+0.15).toFixed(2)}`,
+      `--dl:${(Math.random()*5).toFixed(1)}s`,
+    ].join(';');
+    sf.appendChild(s);
+  }
+})();
+
+/* ---- PARTICLES ---- */
+(function initParticles() {
+  const cv = document.getElementById('particle-canvas');
+  const cx = cv.getContext('2d');
+  function resize() { cv.width = innerWidth; cv.height = innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const pts = Array.from({length:28}, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.4 + 0.3,
+    vx:(Math.random()-.5) * .25,
+    vy:-Math.random() * .35 - .08,
+    a: Math.random() * .35 + .08,
+    c: Math.random()>.5 ? '#C9A84C' : '#F0D080',
+  }));
+
+  (function loop() {
+    cx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(p => {
+      cx.beginPath();
+      cx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      cx.fillStyle = p.c; cx.globalAlpha = p.a; cx.fill();
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -5) { p.y = cv.height+5; p.x = Math.random()*cv.width; }
+      if (p.x < -5) p.x = cv.width+5;
+      if (p.x > cv.width+5) p.x = -5;
+    });
+    cx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---- PAGE SWITCH ---- */
+function switchPage(to) {
+  if (to === _curPage) return;
+  const all = PAGES.map(id => document.getElementById(id));
+
+  all[_curPage].classList.remove('active');
+  all[_curPage].classList.add('leaving');
+  setTimeout(() => all[_curPage < to ? _curPage : _curPage].classList.remove('leaving'), 420);
+
+  _curPage = to;
+  all[to].classList.add('active');
+
+  // progress dots
+  PAGES.forEach((_,i) => {
+    document.getElementById('d'+i).classList.toggle('on', i===to);
+  });
+}
+
+/* ---- PAGE 1 → 2 ---- */
+function goToPage2() {
+  const v = document.getElementById('nameInput').value.trim();
+  if (!v) { toast('Apnar naam ta likho!'); document.getElementById('nameInput').focus(); return; }
+  _name = v;
+  document.getElementById('greetName').textContent = _name;
+  switchPage(1);
+}
+
+/* ---- RELATION SELECT ---- */
+function selectRelation(rel, card) {
+  _relation = rel;
+  document.querySelectorAll('.rel-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+
+  const labels = {
+    friend:  'Friend selected ✓',
+    bf:      'Bf / Gf selected ✓',
+    brother: 'Brother selected ✓',
+    crush:   'Crush selected ✓ (shundor!)' ,
+  };
+  document.getElementById('sel-indicator').textContent = labels[rel];
+  document.getElementById('sel-indicator').style.color = 'var(--gold-light)';
+}
+
+/* ---- PAGE 2 → 3 ---- */
+function goToPage3() {
+  if (!_relation) { toast('Ekta relation select koro!'); return; }
+
+  document.getElementById('wishesTitle').textContent = `Eid Mubarak, ${_name}!`;
+  document.getElementById('wishesFrom').textContent  = REL_LABELS[_relation];
+  document.getElementById('rel-badge').textContent   =
+    '— ' + { friend:'Bondhu hishebe', bf:'Valobasha niye', brother:'Bhai hishebe', crush:'Mon theke' }[_relation] + ' —';
+
+  const msgEl = document.getElementById('wishesMsg');
+  msgEl.classList.remove('visible');
+  msgEl.textContent = MSGS[_relation](_name);
+
+  switchPage(2);
+
+  // trigger message animation after transition
+  setTimeout(() => msgEl.classList.add('visible'), 500);
+  setTimeout(confetti, 500);
+  setTimeout(spawnLanterns, 700);
+}
+
+/* ---- RESTART ---- */
+function restart() {
+  _name = ''; _relation = '';
+  document.getElementById('nameInput').value = '';
+  document.querySelectorAll('.rel-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('sel-indicator').textContent = 'Ekta option select koro...';
+  document.getElementById('sel-indicator').style.color = 'rgba(250,243,224,.45)';
+  document.getElementById('wishesMsg').classList.remove('visible');
+  document.querySelectorAll('.lantern-el').forEach(l => l.remove());
+  switchPage(0);
+}
+
+/* ---- COPY ---- */
+function copyWish() {
+  const txt = '🌙 Eid ul Adha Mubarak!\n\n' + document.getElementById('wishesMsg').textContent;
+  navigator.clipboard.writeText(txt)
+    .then(() => toast('Copied!'))
+    .catch(() => toast('Copy hoyni — try again'));
+}
+
+/* ---- SHARE ---- */
+function shareWish() {
+  const txt = '🌙 Eid ul Adha Mubarak!\n\n' + document.getElementById('wishesMsg').textContent;
+  if (navigator.share) {
+    navigator.share({ title:'Eid Mubarak from Shanto!', text: txt }).catch(() => {});
+  } else {
+    copyWish();
+  }
+}
+
+/* ---- MUSIC ---- */
+function toggleMusic() {
+  const au = document.getElementById('bgAudio');
+  const ic = document.getElementById('music-icon');
+  const btn= document.getElementById('music-btn');
+  if (_music) {
+    au.pause();
+    ic.className = 'fa-solid fa-music';
+    btn.classList.remove('playing');
+    _music = false;
+  } else {
+    au.play().catch(() => {
+      toast('Audio not available');
+    });
+    ic.className = 'fa-solid fa-pause';
+    btn.classList.add('playing');
+    _music = true;
+  }
+}
+
+/* ---- TOAST ---- */
+function toast(msg, dur=2200) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), dur);
+}
+
+/* ---- CONFETTI ---- */
+function confetti() {
+  const cols = ['#C9A84C','#F0D080','#1A9E8F','#E85D7A','#fff','#F7E8B0'];
+  for (let i = 0; i < 55; i++) {
+    const d = document.createElement('div');
+    d.className = 'cft';
+    const sz = Math.random()*9+4;
+    d.style.cssText = [
+      `left:${Math.random()*100}vw`,
+      `top:-16px`,
+      `width:${sz}px`, `height:${sz}px`,
+      `background:${cols[~~(Math.random()*cols.length)]}`,
+      `border-radius:${Math.random()>.5?'50%':'3px'}`,
+      `animation-duration:${(Math.random()*2+2.5).toFixed(1)}s`,
+      `animation-delay:${(Math.random()*1.4).toFixed(2)}s`,
+    ].join(';');
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 6000);
+  }
+}
+
+/* ---- LANTERNS ---- */
+function spawnLanterns() {
+  const icons = ['✨','⭐','🌸','💫'];
+  for (let i = 0; i < 7; i++) {
+    const l = document.createElement('div');
+    l.className = 'lantern-el';
+    l.style.cssText = [
+      'position:fixed',
+      `left:${Math.random()*90}vw`,
+      'bottom:-60px',
+      'pointer-events:none',
+      'z-index:3',
+      `font-size:${Math.random()*14+12}px`,
+      `animation:floatUp ${(Math.random()*6+7).toFixed(1)}s linear ${(Math.random()*4).toFixed(1)}s forwards`,
+    ].join(';');
+    l.textContent = icons[~~(Math.random()*icons.length)];
+    document.body.appendChild(l);
+    setTimeout(() => l.remove(), 14000);
+  }
+}
+
+/* inject floatUp keyframe */
+const ks = document.createElement('style');
+ks.textContent = `@keyframes floatUp {
+  0%   { transform:translateY(0) rotate(-8deg);    opacity:0; }
+  8%   { opacity:.75; }
+  92%  { opacity:.5; }
+  100% { transform:translateY(-110vh) rotate(8deg); opacity:0; }
+}`;
+document.head.appendChild(ks);
+
+</script>
+</body>
+</html>
